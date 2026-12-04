@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Support</title>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --link:#60a5fa; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      background: linear-gradient(180deg,#0b1224,#111827); color:var(--text);
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .card {
+      width:min(760px,100%); background:rgba(17,24,39,.9); border:1px solid #1f2937;
+      border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    h1 { margin:0 0 8px; font-size:28px; }
+    p { line-height:1.6; margin:8px 0; color:var(--text); }
+    .muted { color:var(--muted); }
+    a { color:var(--link); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .row { display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+    select {
+      background:#0b1224; color:var(--text); border:1px solid #374151; border-radius:10px;
+      padding:8px 10px; font-size:14px;
+    }
+    .footer { margin-top:18px; font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="row">
+      <label for="lang" id="langLabel">Language</label>
+      <select id="lang"></select>
+    </div>
+
+    <h1 id="title"></h1>
+    <p id="body1"></p>
+    <p id="body2"></p>
+    <p><strong id="emailLabel"></strong> <a href="mailto:vsicakyuz@outlook.com.tr">vsicakyuz@outlook.com.tr</a></p>
+    <p><strong id="privacyLabel"></strong> <a href="https://vsicakyuz.github.io/blokpuzzleprivacypolicy/" target="_blank" rel="noopener">https://vsicakyuz.github.io/blokpuzzleprivacypolicy/</a></p>
+    <p class="footer" id="updated"></p>
+  </main>
+
+  <script>
+    const i18n = {
+      en: {
+        name: "English", title: "Support",
+        body1: "For support requests, please contact us by email.",
+        body2: "We usually respond within 24–48 hours.",
+        emailLabel: "Support Email:",
+        privacyLabel: "Privacy Policy:",
+        langLabel: "Language",
+        updated: "Last updated: 2026-12-05"
+      },
+      tr: {
+        name: "Türkçe", title: "Destek",
+        body1: "Destek talepleriniz için lütfen e-posta ile iletişime geçin.",
+        body2: "Genellikle 24–48 saat içinde dönüş yapıyoruz.",
+        emailLabel: "Destek E-postası:",
+        privacyLabel: "Gizlilik Politikası:",
+        langLabel: "Dil",
+        updated: "Son güncelleme: 2026-12-05"
+      },
+      es: {
+        name: "Español", title: "Soporte",
+        body1: "Para solicitudes de soporte, contáctanos por correo electrónico.",
+        body2: "Normalmente respondemos en 24–48 horas.",
+        emailLabel: "Correo de Soporte:",
+        privacyLabel: "Política de Privacidad:",
+        langLabel: "Idioma",
+        updated: "Última actualización: 2026-12-05"
+      },
+      de: {
+        name: "Deutsch", title: "Support",
+        body1: "Für Support-Anfragen kontaktiere uns bitte per E-Mail.",
+        body2: "Wir antworten in der Regel innerhalb von 24–48 Stunden.",
+        emailLabel: "Support-E-Mail:",
+        privacyLabel: "Datenschutzrichtlinie:",
+        langLabel: "Sprache",
+        updated: "Letzte Aktualisierung: 2026-12-05"
+      },
+      fr: {
+        name: "Français", title: "Assistance",
+        body1: "Pour toute demande d’assistance, contactez-nous par e-mail.",
+        body2: "Nous répondons généralement sous 24 à 48 heures.",
+        emailLabel: "E-mail d’assistance :",
+        privacyLabel: "Politique de confidentialité :",
+        langLabel: "Langue",
+        updated: "Dernière mise à jour : 2026-12-05"
+      },
+      id: {
+        name: "Indonesia", title: "Dukungan",
+        body1: "Untuk permintaan dukungan, silakan hubungi kami melalui email.",
+        body2: "Kami biasanya merespons dalam 24–48 jam.",
+        emailLabel: "Email Dukungan:",
+        privacyLabel: "Kebijakan Privasi:",
+        langLabel: "Bahasa",
+        updated: "Terakhir diperbarui: 2026-12-05"
+      },
+      ko: {
+        name: "한국어", title: "지원",
+        body1: "지원 문의는 이메일로 연락해 주세요.",
+        body2: "일반적으로 24~48시간 내에 답변드립니다.",
+        emailLabel: "지원 이메일:",
+        privacyLabel: "개인정보 처리방침:",
+        langLabel: "언어",
+        updated: "최종 업데이트: 2026-12-05"
+      },
+      ku: {
+        name: "Kurdî", title: "Piştgirî",
+        body1: "Ji bo daxwazên piştgiriyê, bi e-nameyê pêwendî bikin.",
+        body2: "Bi gelemperî di nav 24–48 saetan de bersiv didin.",
+        emailLabel: "E-nameya Piştgiriyê:",
+        privacyLabel: "Siyaseta Taybetmendiyê:",
+        langLabel: "Ziman",
+        updated: "Dawî nûkirin: 2026-12-05"
+      },
+      pt: {
+        name: "Português", title: "Suporte",
+        body1: "Para solicitações de suporte, entre em contato por e-mail.",
+        body2: "Normalmente respondemos em 24–48 horas.",
+        emailLabel: "E-mail de Suporte:",
+        privacyLabel: "Política de Privacidade:",
+        langLabel: "Idioma",
+        updated: "Última atualização: 2026-12-05"
+      },
+      ru: {
+        name: "Русский", title: "Поддержка",
+        body1: "По вопросам поддержки, пожалуйста, свяжитесь с нами по электронной почте.",
+        body2: "Обычно мы отвечаем в течение 24–48 часов.",
+        emailLabel: "E-mail поддержки:",
+        privacyLabel: "Политика конфиденциальности:",
+        langLabel: "Язык",
+        updated: "Последнее обновление: 2026-12-05"
+      },
+      tl: {
+        name: "Filipino", title: "Suporta",
+        body1: "Para sa mga kahilingan sa suporta, makipag-ugnayan sa amin sa email.",
+        body2: "Karaniwan kaming sumasagot sa loob ng 24–48 oras.",
+        emailLabel: "Email ng Suporta:",
+        privacyLabel: "Patakaran sa Privacy:",
+        langLabel: "Wika",
+        updated: "Huling na-update: 2026-12-05"
+      },
+      ar: {
+        name: "العربية", title: "الدعم",
+        body1: "لطلبات الدعم، يُرجى التواصل معنا عبر البريد الإلكتروني.",
+        body2: "نرد عادة خلال 24–48 ساعة.",
+        emailLabel: "بريد الدعم:",
+        privacyLabel: "سياسة الخصوصية:",
+        langLabel: "اللغة",
+        updated: "آخر تحديث: 2026-12-05"
+      }
+    };
+
+    const supported = Object.keys(i18n);
+    const fallback = "en";
+    const sel = document.getElementById("lang");
+
+    function normalizeLang(l) {
+      if (!l) return fallback;
+      const code = l.toLowerCase().split("-")[0];
+      return supported.includes(code) ? code : fallback;
+    }
+
+    function render(lang) {
+      const t = i18n[lang] || i18n[fallback];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("body1").textContent = t.body1;
+      document.getElementById("body2").textContent = t.body2;
+      document.getElementById("emailLabel").textContent = t.emailLabel;
+      document.getElementById("privacyLabel").textContent = t.privacyLabel;
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("updated").textContent = t.updated;
+      document.title = t.title;
+      sel.value = lang;
+      localStorage.setItem("support_lang", lang);
+    }
+
+    // build selector
+    for (const code of supported) {
+      const o = document.createElement("option");
+      o.value = code;
+      o.textContent = i18n[code].name;
+      sel.appendChild(o);
+    }
+
+    sel.addEventListener("change", () => render(sel.value));
+
+    // priority: saved -> browser/os -> fallback
+    const saved = localStorage.getItem("support_lang");
+    const auto = normalizeLang(saved || navigator.language || fallback);
+    render(auto);
+  </script>
+</body>
+</html>
