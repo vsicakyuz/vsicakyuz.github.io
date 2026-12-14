@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Support</title>
+  <title>Volkan SICAKYÜZ</title>
   <style>
     :root { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --link:#60a5fa; }
     * { box-sizing: border-box; }
@@ -16,7 +16,8 @@
       width:min(760px,100%); background:rgba(17,24,39,.9); border:1px solid #1f2937;
       border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.35);
     }
-    h1 { margin:0 0 8px; font-size:28px; }
+    h1 { margin:0 0 16px; font-size:28px; }
+    h2 { margin:24px 0 8px; font-size:18px; font-weight:600; }
     p { line-height:1.6; margin:8px 0; color:var(--text); }
     .muted { color:var(--muted); }
     a { color:var(--link); text-decoration:none; }
@@ -37,109 +38,213 @@
     </div>
 
     <h1 id="title"></h1>
-    <p id="body1"></p>
-    <p id="body2"></p>
+    <p id="bio"></p>
+    <p id="apps"></p>
+    <p id="chronos"></p>
+    <p id="vgate"></p>
+
+    <h2 id="supportTitle"></h2>
+    <p id="support1"></p>
+    <p id="support2"></p>
     <p><strong id="emailLabel"></strong> <a href="mailto:vsicakyuz@outlook.com.tr">vsicakyuz@outlook.com.tr</a></p>
     <p class="footer" id="updated"></p>
   </main>
 
   <script>
+    const chronosUrl = "https://thechronosthread.com";
+
     const i18n = {
       en: {
-        name: "English", title: "Support",
-        body1: "For support requests, please contact us by email.",
-        body2: "We usually respond within 24–48 hours.",
+        name: "English",
+        title: "Volkan SICAKYÜZ",
+        bio: "I was born in 1977 in Eleşkirt, Ağrı. I graduated from Süleyman Demirel University, Department of Textile Engineering, in 2001. I worked for a time as a textile engineer. I am currently a civil servant in a public institution.",
+        apps: "I work on mobile and desktop applications. My Dama game is available on Google Play. My Blok Puzzle game is in closed testing on the Play Store. I am also preparing to bring my apps to Mac and iOS.",
+        chronosBefore: "I have a completed fantasy universe design called The Chronos Thread. I prepared the characters and story for licensing: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate is a web browser I built for Windows. It is written in C#. It has a high-security tab, page video and image downloading, and its own PDF tools. Details will be in the GitHub repository.",
+        supportTitle: "Support",
+        support1: "For support requests, please contact us by email.",
+        support2: "We usually respond within 24–48 hours.",
         emailLabel: "Support Email:",
         langLabel: "Language",
-        updated: "Last updated: 2026-12-05"
+        updated: "Last updated: 2026-12-14"
       },
       tr: {
-        name: "Türkçe", title: "Destek",
-        body1: "Destek talepleriniz için lütfen e-posta ile iletişime geçin.",
-        body2: "Genellikle 24–48 saat içinde dönüş yapıyoruz.",
+        name: "Türkçe",
+        title: "Volkan SICAKYÜZ",
+        bio: "1977 yılında Ağrı’nın Eleşkirt ilçesinde doğdum. 2001 yılında Süleyman Demirel Üniversitesi Tekstil Mühendisliği bölümünden mezun oldum. Bir süre tekstil mühendisi olarak çalıştım. Şu anda bir kamu kurumunda devlet memuruyum.",
+        apps: "Mobil ve masaüstü uygulamalar üzerinde çalışıyorum. Google Play’de yayında olan Dama oyunum var. Blok Puzzle oyunum Play Store’da kapalı test sürecinde. Uygulamalarımı Mac ve iOS tarafına da geçirmek için hazırlıklar yapıyorum.",
+        chronosBefore: "The Chronos Thread adında tamamlanmış bir fantastik evren tasarımım var. Karakterleri ve hikâyeyi lisanslamak üzere hazırladım: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate, Windows için yazdığım bir web tarayıcısı. C# ile kodlandı. Yüksek güvenlikli sekmesi, sayfadaki video ve resimleri indirme özelliği ve kendi PDF araçları var. Ayrıntılar GitHub deposunda yer alacak.",
+        supportTitle: "Destek",
+        support1: "Destek talepleriniz için lütfen e-posta ile iletişime geçin.",
+        support2: "Genellikle 24–48 saat içinde dönüş yapıyoruz.",
         emailLabel: "Destek E-postası:",
         langLabel: "Dil",
-        updated: "Son güncelleme: 2026-12-05"
+        updated: "Son güncelleme: 2026-12-14"
       },
       es: {
-        name: "Español", title: "Soporte",
-        body1: "Para solicitudes de soporte, contáctanos por correo electrónico.",
-        body2: "Normalmente respondemos en 24–48 horas.",
+        name: "Español",
+        title: "Volkan SICAKYÜZ",
+        bio: "Nací en 1977 en Eleşkirt, Ağrı. Me gradué en 2001 de la Universidad Süleyman Demirel, Departamento de Ingeniería Textil. Trabajé un tiempo como ingeniero textil. Actualmente soy funcionario en una institución pública.",
+        apps: "Trabajo en aplicaciones móviles y de escritorio. Mi juego Dama está disponible en Google Play. Mi juego Blok Puzzle está en prueba cerrada en Play Store. También me preparo para llevar mis aplicaciones a Mac e iOS.",
+        chronosBefore: "Tengo un diseño de universo fantástico completado llamado The Chronos Thread. Preparé los personajes y la historia para su licencia: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate es un navegador web que creé para Windows. Está escrito en C#. Tiene una pestaña de alta seguridad, descarga de vídeos e imágenes de la página y sus propias herramientas PDF. Los detalles estarán en el repositorio de GitHub.",
+        supportTitle: "Soporte",
+        support1: "Para solicitudes de soporte, contáctanos por correo electrónico.",
+        support2: "Normalmente respondemos en 24–48 horas.",
         emailLabel: "Correo de Soporte:",
         langLabel: "Idioma",
-        updated: "Última actualización: 2026-12-05"
+        updated: "Última actualización: 2026-12-14"
       },
       de: {
-        name: "Deutsch", title: "Support",
-        body1: "Für Support-Anfragen kontaktiere uns bitte per E-Mail.",
-        body2: "Wir antworten in der Regel innerhalb von 24–48 Stunden.",
+        name: "Deutsch",
+        title: "Volkan SICAKYÜZ",
+        bio: "Ich wurde 1977 in Eleşkirt, Ağrı, geboren. 2001 schloss ich mein Studium der Textiltechnik an der Süleyman-Demirel-Universität ab. Eine Zeit lang arbeitete ich als Textilingenieur. Derzeit bin ich Beamter in einer öffentlichen Einrichtung.",
+        apps: "Ich entwickle mobile und Desktop-Anwendungen. Mein Spiel Dama ist bei Google Play verfügbar. Mein Spiel Blok Puzzle befindet sich im geschlossenen Test im Play Store. Ich bereite außerdem vor, meine Apps auf Mac und iOS zu bringen.",
+        chronosBefore: "Ich habe ein abgeschlossenes Fantasy-Universum namens The Chronos Thread entworfen. Charaktere und Geschichte habe ich für die Lizenzierung vorbereitet: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate ist ein Webbrowser, den ich für Windows geschrieben habe. Er ist in C# programmiert. Er bietet einen Hochsicherheits-Tab, Download von Videos und Bildern von der Seite sowie eigene PDF-Werkzeuge. Details folgen im GitHub-Repository.",
+        supportTitle: "Support",
+        support1: "Für Support-Anfragen kontaktiere uns bitte per E-Mail.",
+        support2: "Wir antworten in der Regel innerhalb von 24–48 Stunden.",
         emailLabel: "Support-E-Mail:",
         langLabel: "Sprache",
-        updated: "Letzte Aktualisierung: 2026-12-05"
+        updated: "Letzte Aktualisierung: 2026-12-14"
       },
       fr: {
-        name: "Français", title: "Assistance",
-        body1: "Pour toute demande d’assistance, contactez-nous par e-mail.",
-        body2: "Nous répondons généralement sous 24 à 48 heures.",
+        name: "Français",
+        title: "Volkan SICAKYÜZ",
+        bio: "Je suis né en 1977 à Eleşkirt, Ağrı. J’ai obtenu mon diplôme en 2001 à l’Université Süleyman Demirel, département de génie textile. J’ai travaillé un temps comme ingénieur textile. Je suis actuellement fonctionnaire dans une institution publique.",
+        apps: "Je travaille sur des applications mobiles et de bureau. Mon jeu Dama est disponible sur Google Play. Mon jeu Blok Puzzle est en test fermé sur le Play Store. Je prépare aussi le passage de mes applications sur Mac et iOS.",
+        chronosBefore: "J’ai conçu un univers fantastique achevé appelé The Chronos Thread. J’ai préparé les personnages et l’histoire en vue d’une licence : ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate est un navigateur web que j’ai écrit pour Windows. Il est codé en C#. Il dispose d’un onglet haute sécurité, du téléchargement de vidéos et d’images de la page, et de ses propres outils PDF. Les détails seront dans le dépôt GitHub.",
+        supportTitle: "Assistance",
+        support1: "Pour toute demande d’assistance, contactez-nous par e-mail.",
+        support2: "Nous répondons généralement sous 24 à 48 heures.",
         emailLabel: "E-mail d’assistance :",
         langLabel: "Langue",
-        updated: "Dernière mise à jour : 2026-12-05"
+        updated: "Dernière mise à jour : 2026-12-14"
       },
       id: {
-        name: "Indonesia", title: "Dukungan",
-        body1: "Untuk permintaan dukungan, silakan hubungi kami melalui email.",
-        body2: "Kami biasanya merespons dalam 24–48 jam.",
+        name: "Indonesia",
+        title: "Volkan SICAKYÜZ",
+        bio: "Saya lahir pada 1977 di Eleşkirt, Ağrı. Saya lulus pada 2001 dari Universitas Süleyman Demirel, Jurusan Teknik Tekstil. Saya sempat bekerja sebagai insinyur tekstil. Saat ini saya adalah pegawai negeri di lembaga publik.",
+        apps: "Saya mengerjakan aplikasi seluler dan desktop. Game Dama saya tersedia di Google Play. Game Blok Puzzle saya sedang dalam pengujian tertutup di Play Store. Saya juga sedang menyiapkan porting aplikasi saya ke Mac dan iOS.",
+        chronosBefore: "Saya memiliki desain universe fantasi yang sudah selesai bernama The Chronos Thread. Karakter dan cerita saya siapkan untuk dilisensikan: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate adalah peramban web yang saya buat untuk Windows. Ditulis dalam C#. Memiliki tab keamanan tinggi, unduhan video dan gambar dari halaman, serta alat PDF sendiri. Rinciannya akan ada di repositori GitHub.",
+        supportTitle: "Dukungan",
+        support1: "Untuk permintaan dukungan, silakan hubungi kami melalui email.",
+        support2: "Kami biasanya merespons dalam 24–48 jam.",
         emailLabel: "Email Dukungan:",
         langLabel: "Bahasa",
-        updated: "Terakhir diperbarui: 2026-12-05"
+        updated: "Terakhir diperbarui: 2026-12-14"
       },
       ko: {
-        name: "한국어", title: "지원",
-        body1: "지원 문의는 이메일로 연락해 주세요.",
-        body2: "일반적으로 24~48시간 내에 답변드립니다.",
+        name: "한국어",
+        title: "Volkan SICAKYÜZ",
+        bio: "1977년 Ağrı의 Eleşkirt에서 태어났습니다. 2001년 Süleyman Demirel 대학교 섬유공학과를 졸업했습니다. 한동안 섬유 엔지니어로 일했습니다. 현재는 공공기관에서 공무원으로 근무하고 있습니다.",
+        apps: "모바일 및 데스크톱 애플리케이션을 개발합니다. Dama 게임이 Google Play에 출시되어 있습니다. Blok Puzzle 게임은 Play Store 비공개 테스트 중입니다. Mac과 iOS로의 이식도 준비하고 있습니다.",
+        chronosBefore: "The Chronos Thread라는 완성된 판타지 세계관을 설계했습니다. 캐릭터와 스토리를 라이선스용으로 준비했습니다: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate는 Windows용으로 만든 웹 브라우저입니다. C#으로 작성되었습니다. 고보안 탭, 페이지의 동영상·이미지 다운로드, 자체 PDF 도구가 있습니다. 자세한 내용은 GitHub 저장소에 게시될 예정입니다.",
+        supportTitle: "지원",
+        support1: "지원 문의는 이메일로 연락해 주세요.",
+        support2: "일반적으로 24~48시간 내에 답변드립니다.",
         emailLabel: "지원 이메일:",
         langLabel: "언어",
-        updated: "최종 업데이트: 2026-12-05"
+        updated: "최종 업데이트: 2026-12-14"
       },
       ku: {
-        name: "Kurdî", title: "Piştgirî",
-        body1: "Ji bo daxwazên piştgiriyê, bi e-nameyê pêwendî bikin.",
-        body2: "Bi gelemperî di nav 24–48 saetan de bersiv didin.",
+        name: "Kurdî",
+        title: "Volkan SICAKYÜZ",
+        bio: "Di sala 1977an de li Eleşkirtê, Ağrî, ji dayik bûm. Di sala 2001an de ji Zanîngeha Süleyman Demirel, Beşa Endezyariya Tekstîlê mezûn bûm. Demekê wek endezyarê tekstîlê xebitîm. Niha li saziyeke giştî wek memûrê dewletê kar dikim.",
+        apps: "Li ser sepanên mobîl û desktop dixebitim. Lîstika min a Dama li Google Play belaş e. Lîstika min a Blok Puzzle li Play Store di qonaxa ceribandina girtî de ye. Di heman demê de ji bo Mac û iOS jî amadekariyan dikim.",
+        chronosBefore: "Sêwirandina gerdûneke fantastîk a temamkirî bi navê The Chronos Thread heye. Karakter û çîrok ji bo lîsansê amade kirine: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate gerokeke torê ye ku min ji bo Windowsê nivîsandiye. Bi C# hatiye kodkirin. Sekeya ewlehiya bilind, dakêşana vîdyo û wêneyên rûpelê û amûrên PDF ên xwe hene. Hûrgulî dê di depoya GitHubê de bin.",
+        supportTitle: "Piştgirî",
+        support1: "Ji bo daxwazên piştgiriyê, bi e-nameyê pêwendî bikin.",
+        support2: "Bi gelemperî di nav 24–48 saetan de bersiv didin.",
         emailLabel: "E-nameya Piştgiriyê:",
         langLabel: "Ziman",
-        updated: "Dawî nûkirin: 2026-12-05"
+        updated: "Dawî nûkirin: 2026-12-14"
       },
       pt: {
-        name: "Português", title: "Suporte",
-        body1: "Para solicitações de suporte, entre em contato por e-mail.",
-        body2: "Normalmente respondemos em 24–48 horas.",
+        name: "Português",
+        title: "Volkan SICAKYÜZ",
+        bio: "Nasci em 1977 em Eleşkirt, Ağrı. Formei-me em 2001 na Universidade Süleyman Demirel, Departamento de Engenharia Têxtil. Trabalhei durante algum tempo como engenheiro têxtil. Atualmente sou funcionário público numa instituição pública.",
+        apps: "Trabalho em aplicações móveis e de ambiente de trabalho. O meu jogo Dama está disponível no Google Play. O meu jogo Blok Puzzle está em teste fechado na Play Store. Também estou a preparar a passagem das minhas aplicações para Mac e iOS.",
+        chronosBefore: "Tenho um desenho de universo fantástico concluído chamado The Chronos Thread. Preparei as personagens e a história para licenciamento: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate é um navegador web que escrevi para Windows. Foi codificado em C#. Tem um separador de alta segurança, descarga de vídeos e imagens da página e as suas próprias ferramentas PDF. Os detalhes estarão no repositório GitHub.",
+        supportTitle: "Suporte",
+        support1: "Para solicitações de suporte, entre em contato por e-mail.",
+        support2: "Normalmente respondemos em 24–48 horas.",
         emailLabel: "E-mail de Suporte:",
         langLabel: "Idioma",
-        updated: "Última atualização: 2026-12-05"
+        updated: "Última atualização: 2026-12-14"
       },
       ru: {
-        name: "Русский", title: "Поддержка",
-        body1: "По вопросам поддержки, пожалуйста, свяжитесь с нами по электронной почте.",
-        body2: "Обычно мы отвечаем в течение 24–48 часов.",
+        name: "Русский",
+        title: "Volkan SICAKYÜZ",
+        bio: "Я родился в 1977 году в Элешкирте, провинция Агры. В 2001 году окончил Университет имени Сулеймана Демиреля по специальности «текстильная инженерия». Некоторое время работал текстильным инженером. Сейчас служу государственным служащим в государственном учреждении.",
+        apps: "Я разрабатываю мобильные и настольные приложения. Моя игра Dama доступна в Google Play. Игра Blok Puzzle проходит закрытое тестирование в Play Store. Также готовлю перенос приложений на Mac и iOS.",
+        chronosBefore: "У меня есть завершённый проект фантастической вселенной The Chronos Thread. Персонажи и история подготовлены для лицензирования: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate — веб-браузер, который я написал для Windows. Он написан на C#. Есть вкладка повышенной безопасности, загрузка видео и изображений со страницы и собственные инструменты PDF. Подробности появятся в репозитории GitHub.",
+        supportTitle: "Поддержка",
+        support1: "По вопросам поддержки, пожалуйста, свяжитесь с нами по электронной почте.",
+        support2: "Обычно мы отвечаем в течение 24–48 часов.",
         emailLabel: "E-mail поддержки:",
         langLabel: "Язык",
-        updated: "Последнее обновление: 2026-12-05"
+        updated: "Последнее обновление: 2026-12-14"
       },
       tl: {
-        name: "Filipino", title: "Suporta",
-        body1: "Para sa mga kahilingan sa suporta, makipag-ugnayan sa amin sa email.",
-        body2: "Karaniwan kaming sumasagot sa loob ng 24–48 oras.",
+        name: "Filipino",
+        title: "Volkan SICAKYÜZ",
+        bio: "Ipinanganak ako noong 1977 sa Eleşkirt, Ağrı. Nagtapos ako noong 2001 sa Süleyman Demirel University, Departamento ng Textile Engineering. Nagtrabaho ako nang sandali bilang textile engineer. Kasalukuyan akong civil servant sa isang pampublikong institusyon.",
+        apps: "Nagtatrabaho ako sa mobile at desktop applications. Available ang Dama game ko sa Google Play. Ang Blok Puzzle game ko ay nasa closed testing sa Play Store. Naghahanda rin akong dalhin ang mga app ko sa Mac at iOS.",
+        chronosBefore: "Mayroon akong kumpletong fantasy universe design na The Chronos Thread. Inihanda ko ang mga character at kuwento para sa licensing: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "Ang VGate ay isang web browser na isinulat ko para sa Windows. Naka-code ito sa C#. May high-security tab, pag-download ng video at larawan mula sa page, at sariling PDF tools. Ang mga detalye ay nasa GitHub repository.",
+        supportTitle: "Suporta",
+        support1: "Para sa mga kahilingan sa suporta, makipag-ugnayan sa amin sa email.",
+        support2: "Karaniwan kaming sumasagot sa loob ng 24–48 oras.",
         emailLabel: "Email ng Suporta:",
         langLabel: "Wika",
-        updated: "Huling na-update: 2026-12-05"
+        updated: "Huling na-update: 2026-12-14"
       },
       ar: {
-        name: "العربية", title: "الدعم",
-        body1: "لطلبات الدعم، يُرجى التواصل معنا عبر البريد الإلكتروني.",
-        body2: "نرد عادة خلال 24–48 ساعة.",
+        name: "العربية",
+        title: "Volkan SICAKYÜZ",
+        bio: "وُلدت عام 1977 في إليشكيرت، محافظة آغري. تخرّجت عام 2001 من جامعة سليمان ديميريل، قسم هندسة النسيج. عملت لفترة مهندس نسيج. وأعمل حالياً موظفاً حكومياً في مؤسسة عامة.",
+        apps: "أعمل على تطبيقات الجوال وسطح المكتب. لعبتي Dama متاحة على Google Play. لعبتي Blok Puzzle في اختبار مغلق على Play Store. وأستعد أيضاً لنقل تطبيقاتي إلى Mac وiOS.",
+        chronosBefore: "لدي تصميم كون خيالي مكتمل باسم The Chronos Thread. أعددت الشخصيات والقصة لأغراض الترخيص: ",
+        chronosLink: "thechronosthread.com",
+        chronosAfter: ".",
+        vgate: "VGate متصفح ويب كتبته لنظام Windows. مبرمج بلغة C#. يتضمن علامة تبويب عالية الأمان، وتنزيل فيديوهات وصور الصفحة، وأدوات PDF خاصة به. ستظهر التفاصيل في مستودع GitHub.",
+        supportTitle: "الدعم",
+        support1: "لطلبات الدعم، يُرجى التواصل معنا عبر البريد الإلكتروني.",
+        support2: "نرد عادة خلال 24–48 ساعة.",
         emailLabel: "بريد الدعم:",
         langLabel: "اللغة",
-        updated: "آخر تحديث: 2026-12-05"
+        updated: "آخر تحديث: 2026-12-14"
       }
     };
 
@@ -158,8 +263,24 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
       document.getElementById("title").textContent = t.title;
-      document.getElementById("body1").textContent = t.body1;
-      document.getElementById("body2").textContent = t.body2;
+      document.getElementById("bio").textContent = t.bio;
+      document.getElementById("apps").textContent = t.apps;
+
+      const chronos = document.getElementById("chronos");
+      chronos.replaceChildren();
+      chronos.append(document.createTextNode(t.chronosBefore));
+      const a = document.createElement("a");
+      a.href = chronosUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = t.chronosLink;
+      chronos.append(a);
+      chronos.append(document.createTextNode(t.chronosAfter));
+
+      document.getElementById("vgate").textContent = t.vgate;
+      document.getElementById("supportTitle").textContent = t.supportTitle;
+      document.getElementById("support1").textContent = t.support1;
+      document.getElementById("support2").textContent = t.support2;
       document.getElementById("emailLabel").textContent = t.emailLabel;
       document.getElementById("langLabel").textContent = t.langLabel;
       document.getElementById("updated").textContent = t.updated;
@@ -168,7 +289,6 @@
       localStorage.setItem("support_lang", lang);
     }
 
-    // build selector
     for (const code of supported) {
       const o = document.createElement("option");
       o.value = code;
@@ -178,7 +298,6 @@
 
     sel.addEventListener("change", () => render(sel.value));
 
-    // priority: saved -> browser/os -> fallback
     const saved = localStorage.getItem("support_lang");
     const auto = normalizeLang(saved || navigator.language || fallback);
     render(auto);
